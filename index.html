@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moor — Mount Cloud Drives, NAS &amp; Object Storage in macOS Finder</title>
+  <meta name="description" content="Moor mounts SMB, NFS, S3, WebDAV, SFTP, FTP/FTPS, Google Drive, OneDrive, Dropbox, Box, Baidu Netdisk, and more directly in macOS Finder — powered by a pure Rust core and Apple File Provider, with zero kernel extensions." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/app-icon.png" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/lang.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" alt="Moor App Icon" />
+        <span>Moor</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">
+          <span data-i18n="en">Features</span>
+          <span data-i18n="zh">核心特性</span>
+        </a>
+        <a href="#protocols">
+          <span data-i18n="en">Protocols</span>
+          <span data-i18n="zh">支持协议</span>
+        </a>
+        <a href="support.html">
+          <span data-i18n="en">Support</span>
+          <span data-i18n="zh">技术支持</span>
+        </a>
+        <a href="privacy.html">
+          <span data-i18n="en">Privacy Policy</span>
+          <span data-i18n="zh">隐私政策</span>
+        </a>
+        <a href="terms.html">
+          <span data-i18n="en">Terms</span>
+          <span data-i18n="zh">服务条款</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img class="hero-icon" src="assets/app-icon.png" alt="Moor macOS App Icon" />
+        <div>
+          <span class="badge">
+            <span data-i18n="en">Native macOS File Provider &middot; Pure Rust Engine &middot; No macFUSE Required</span>
+            <span data-i18n="zh">原生 macOS File Provider &middot; 纯 Rust 存储引擎 &middot; 无需安装 macFUSE 驱动</span>
+          </span>
+        </div>
+
+        <h1 data-i18n="en">All Your Cloud Drives &amp; NAS,<br />Unified in macOS Finder.</h1>
+        <h1 data-i18n="zh">把所有云盘、NAS 与对象存储，<br />统一挂载进 macOS 访达。</h1>
+
+        <p class="lead" data-i18n="en">
+          Moor connects SMB, NFS, S3, WebDAV, SFTP, FTPS, Google Drive, OneDrive, Dropbox, Box, pCloud, and Baidu Netdisk into one clean Finder location — with on-demand streaming, macOS Keychain security, and full App Sandbox protection.
+        </p>
+        <p class="lead" data-i18n="zh">
+          Moor 将 SMB、NFS、S3 对象存储、WebDAV、SFTP、FTPS 以及 Google Drive、OneDrive、Dropbox、百度网盘等汇聚为访达中的统一磁盘位置——按需流式直读大文件，凭据 100% 存入本机钥匙串，严格运行于苹果官方沙盒内。
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#protocols">
+            <span data-i18n="en">Available Soon on Mac App Store</span>
+            <span data-i18n="zh">即将上架 Mac App Store</span>
+          </a>
+          <a class="btn btn-secondary" href="privacy.html">
+            <span data-i18n="en">Zero-Relay Privacy Architecture</span>
+            <span data-i18n="zh">零中转本地隐私架构</span>
+          </a>
+        </div>
+        <p class="meta-note">
+          <span data-i18n="en">Requires macOS 13.0 Ventura or later &middot; Universal Binary for Apple Silicon &amp; Intel &middot; 6 Languages Built-in</span>
+          <span data-i18n="zh">支持 macOS 13.0 Ventura 及更高版本 &middot; 原生适配 Apple Silicon 与 Intel &middot; 内置中/英/日/韩/西 6 种语言</span>
+        </p>
+
+        <div class="finder-window" aria-label="Moor Unified Finder Workspace Illustration">
+          <div class="finder-titlebar">
+            <span class="dot r"></span>
+            <span class="dot y"></span>
+            <span class="dot g"></span>
+            <span class="finder-title">Finder &mdash; Moor</span>
+          </div>
+          <div class="finder-body">
+            <div class="finder-sidebar">
+              <div class="sidebar-group">Locations</div>
+              <div class="sidebar-item"><span>Macintosh HD</span></div>
+              <div class="sidebar-item selected"><span>Moor</span><span>&bull;</span></div>
+              <div class="sidebar-item"><span>Network</span></div>
+            </div>
+            <div class="finder-main">
+              <div class="mount-folder">
+                <div class="fname">Home-NAS (SMB3)</div>
+                <div class="fmeta">4K Media &middot; Streaming</div>
+              </div>
+              <div class="mount-folder">
+                <div class="fname">Google Drive</div>
+                <div class="fmeta">OAuth 2.0 &middot; On-Demand</div>
+              </div>
+              <div class="mount-folder">
+                <div class="fname">Prod-Assets (AWS S3)</div>
+                <div class="fmeta">ap-northeast-1 &middot; Read/Write</div>
+              </div>
+              <div class="mount-folder">
+                <div class="fname">OneDrive Work</div>
+                <div class="fmeta">Microsoft Graph &middot; Synced</div>
+              </div>
+              <div class="mount-folder">
+                <div class="fname">Studio-Linux (SFTP)</div>
+                <div class="fmeta">Ed25519 Key &middot; Host Verified</div>
+              </div>
+              <div class="mount-folder">
+                <div class="fname">Synology (WebDAV)</div>
+                <div class="fmeta">HTTPS &middot; TLS 1.3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="en">Engineered Specifically for Modern macOS</h2>
+          <h2 data-i18n="zh">专为现代 macOS 原生打造</h2>
+          <p data-i18n="en">No kernel extensions, no background bloat, and no third-party relay servers.</p>
+          <p data-i18n="zh">彻底告别高危内核扩展、臃肿后台进程与任何第三方云端中转。</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">Apple File Provider</span>
+            <h3 data-i18n="en">Zero Kernel Drivers (No macFUSE)</h3>
+            <h3 data-i18n="zh">零内核驱动（无需 macFUSE）</h3>
+            <p data-i18n="en">
+              Built natively on Apple's official <code>NSFileProviderReplicatedExtension</code> and a memory-safe pure Rust protocol engine. No Recovery Mode security downgrade or root privileges required.
+            </p>
+            <p data-i18n="zh">
+              基于苹果官方 <code>NSFileProviderReplicatedExtension</code> 与纯用户态内存安全 Rust 协议栈构建，无需进入恢复模式降低系统安全策略，也无需任何 root 特权。
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Unified Single Drive</span>
+            <h3 data-i18n="en">One Clean "Moor" Location</h3>
+            <h3 data-i18n="zh">清爽统一的“单盘多目录”</h3>
+            <p data-i18n="en">
+              Instead of cluttering your Finder sidebar with dozens of disconnected network volumes, every mounted connection appears neatly as a top-level folder inside one unified <strong>Moor</strong> drive.
+            </p>
+            <p data-i18n="zh">
+              告别侧边栏挂满十几个杂乱盘符的困扰——所有已启用的网盘、NAS 与对象存储连接，都会整齐呈现为访达侧边栏唯一 <strong>Moor</strong> 位置下的独立顶层文件夹。
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">On-Demand Streaming</span>
+            <h3 data-i18n="en">Stream Large Files Without Disk Bloat</h3>
+            <h3 data-i18n="zh">按需流式传输，不占本地硬盘</h3>
+            <p data-i18n="en">
+              Browse terabytes of remote directories instantaneously. Files are streamed on demand when opened and uploaded via chunked streaming transfers, preserving your Mac's internal SSD space.
+            </p>
+            <p data-i18n="zh">
+              秒级浏览数 TB 远端目录列表，打开文件或播放高码率视频时按需流式读取，新建与修改文件采用分片流式直传，不挤占宝贵的 Mac 本地固态硬盘空间。
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">100% Direct &amp; Private</span>
+            <h3 data-i18n="en">macOS Keychain &amp; Zero Cloud Relay</h3>
+            <h3 data-i18n="zh">本机钥匙串加密，零服务器中转</h3>
+            <p data-i18n="en">
+              Moor runs strictly on your Mac and connects directly to your storage endpoints. Passwords, SSH private keys, and OAuth tokens are encrypted exclusively in your local macOS Keychain.
+            </p>
+            <p data-i18n="zh">
+              Moor 纯本地运行并直连你的目标存储服务端，不设任何开发者中转服务器。密码、SSH 私钥与 OAuth 刷新令牌 100% 加密保存在本机 macOS 钥匙串中。
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Resilient Core</span>
+            <h3 data-i18n="en">Automatic Retry &amp; Quota Insights</h3>
+            <h3 data-i18n="zh">智能重试与实时容量展示</h3>
+            <p data-i18n="en">
+              Handles Wi-Fi sleep/wake transitions and transient network hiccups with exponential backoff retries, while displaying real-time remote storage quota and remaining capacity in the menu bar.
+            </p>
+            <p data-i18n="zh">
+              内置指数退避自动重试与连接超时保护，从容应对笔记本休眠唤醒与网络抖动；菜单栏实时展示远端网盘与 NAS 的总容量与已用空间。
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">One-Click Presets</span>
+            <h3 data-i18n="en">Smart Discovery &amp; 30+ Presets</h3>
+            <h3 data-i18n="zh">一键探测目录与 30+ 云端预设</h3>
+            <p data-i18n="en">
+              Fetch SMB shares, NFS export paths, and S3 buckets with one click. Includes ready-to-use templates for Synology, QNAP, fnOS, Cloudflare R2, Backblaze B2, Alibaba OSS, Tencent COS, and more.
+            </p>
+            <p data-i18n="zh">
+              支持一键拉取 SMB 共享目录、NFS 导出路径与 S3 存储桶列表；内置群晖、威联通、飞牛 fnOS、OpenList、Cloudflare R2、阿里云 OSS、腾讯云 COS 等开箱即用预设。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocols" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="en">Supported Storage Protocols &amp; Cloud Providers</h2>
+          <h2 data-i18n="zh">全面覆盖主流协议与云存储平台</h2>
+          <p data-i18n="en">Connect home NAS servers, enterprise object storage, and personal cloud drives in one app.</p>
+          <p data-i18n="zh">无论是家庭/工作室 NAS、企业级对象存储还是个人主流网盘，一个应用全部搞定。</p>
+        </div>
+
+        <div class="protocol-groups">
+          <div class="card">
+            <span class="card-tag">NAS &amp; File Servers</span>
+            <h3 data-i18n="en">Local Network &amp; Remote Servers</h3>
+            <h3 data-i18n="zh">局域网 NAS 与远程文件服务器</h3>
+            <div class="pill-list">
+              <span class="pill">SMB2 / SMB3</span>
+              <span class="pill">NFSv3</span>
+              <span class="pill">SFTP (SSH)</span>
+              <span class="pill">WebDAV / HTTPS</span>
+              <span class="pill">FTP / Explicit &amp; Implicit FTPS</span>
+              <span class="pill">Synology / QNAP / fnOS</span>
+              <span class="pill">Nextcloud / ownCloud / OpenList</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Cloud Drives (OAuth 2.0 &amp; Native API)</span>
+            <h3 data-i18n="en">Personal &amp; Workspace Cloud Drives</h3>
+            <h3 data-i18n="zh">国内外主流个人与企业云盘</h3>
+            <div class="pill-list">
+              <span class="pill">Google Drive &amp; Shared Drives</span>
+              <span class="pill">OneDrive &amp; SharePoint</span>
+              <span class="pill">Dropbox</span>
+              <span class="pill">Box</span>
+              <span class="pill">pCloud (US &amp; EU)</span>
+              <span class="pill">Yandex Disk</span>
+              <span class="pill">Koofr</span>
+              <span class="pill">Baidu Netdisk (百度网盘)</span>
+              <span class="pill">Aliyun Drive (阿里云盘)</span>
+              <span class="pill">Jianguoyun (坚果云)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Object Storage</span>
+            <h3 data-i18n="en">S3-Compatible &amp; Enterprise Clouds</h3>
+            <h3 data-i18n="zh">S3 生态与企业级云对象存储</h3>
+            <div class="pill-list">
+              <span class="pill">Amazon S3</span>
+              <span class="pill">Cloudflare R2</span>
+              <span class="pill">Google Cloud Storage</span>
+              <span class="pill">Azure Blob Storage</span>
+              <span class="pill">Backblaze B2 / Wasabi</span>
+              <span class="pill">MinIO / Garage</span>
+              <span class="pill">Alibaba Cloud OSS</span>
+              <span class="pill">Tencent COS / Huawei OBS</span>
+              <span class="pill">OpenStack Swift / Upyun USS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Moor</strong> &copy; 2026.
+        <span data-i18n="en">All rights reserved. Contact: <a href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a></span>
+        <span data-i18n="zh">保留所有权利。联系邮箱：<a href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html"><span data-i18n="en">Home</span><span data-i18n="zh">首页</span></a>
+        <a href="privacy.html"><span data-i18n="en">Privacy Policy</span><span data-i18n="zh">隐私政策</span></a>
+        <a href="terms.html"><span data-i18n="en">Terms of Service</span><span data-i18n="zh">服务条款</span></a>
+        <a href="support.html"><span data-i18n="en">Support</span><span data-i18n="zh">技术支持</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Moor</title>
+  <meta name="description" content="Privacy Policy for Moor macOS application. Zero telemetry, zero cloud relay servers, and local macOS Keychain storage." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/lang.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" alt="Moor App Icon" />
+        <span>Moor</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html"><span data-i18n="en">Home</span><span data-i18n="zh">首页</span></a>
+        <a href="support.html"><span data-i18n="en">Support</span><span data-i18n="zh">技术支持</span></a>
+        <a href="privacy.html" class="active"><span data-i18n="en">Privacy Policy</span><span data-i18n="zh">隐私政策</span></a>
+        <a href="terms.html"><span data-i18n="en">Terms</span><span data-i18n="zh">服务条款</span></a>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container">
+      <!-- English Version -->
+      <article class="doc-box" data-i18n="en">
+        <h1>Privacy Policy</h1>
+        <div class="doc-updated">Effective Date &amp; Last Updated: December 29, 2026</div>
+
+        <p class="doc-intro">
+          Moor is a pure local client application for macOS. We do not operate backend relay servers, do not collect telemetry or analytics, and never transmit your files, file names, credentials, or OAuth tokens to us or any third party.
+        </p>
+
+        <h2>1. Overview &amp; Direct-Connection Architecture</h2>
+        <p>Moor ("the Application") enables macOS users to mount remote storage endpoints (such as SMB, NFS, SFTP, FTP/FTPS, WebDAV, S3-compatible object storage, Google Drive, Microsoft OneDrive/SharePoint, Dropbox, Box, pCloud, Yandex Disk, Koofr, Baidu Netdisk, and Aliyun Drive) directly into macOS Finder via Apple's File Provider framework.</p>
+        <p>All network connections happen <strong>directly between your Mac and the storage provider(s) you configure</strong>. Moor has no cloud relay servers, no user registration system, and no remote databases.</p>
+
+        <h2>2. Data Accessed by the Application</h2>
+        <p>When you explicitly configure and mount a storage connection, Moor accesses only the data required to fulfill your file system operations in Finder:</p>
+        <ul>
+          <li><strong>Remote File Metadata &amp; Contents:</strong> Directory listings, file sizes, modification timestamps, storage quota metrics, and file contents when you browse, read, create, modify, rename, move, or delete items in Finder.</li>
+          <li><strong>Authentication Credentials:</strong> Server addresses, usernames, passwords, SSH private keys, object storage access keys, or OAuth 2.0 access/refresh tokens that you authorize.</li>
+          <li><strong>Basic Account Quota / Identifier (Where Applicable):</strong> Storage capacity usage (used/total bytes) displayed locally in your Moor menu bar.</li>
+        </ul>
+
+        <h2>3. How Your Data &amp; Credentials Are Stored and Protected</h2>
+        <ul>
+          <li><strong>macOS Keychain Encryption:</strong> All sensitive credentials — including passwords, SSH private keys, SAS/Service Account keys, and OAuth 2.0 refresh tokens — are stored exclusively inside your local <strong>macOS Keychain</strong> protected by Apple's system-level encryption and App Group access controls.</li>
+          <li><strong>Local Configuration Files:</strong> Non-sensitive connection metadata (such as connection display names, server hostnames, and mount preferences) is stored locally on your Mac inside the Application's sandboxed App Group container.</li>
+          <li><strong>Transport Security:</strong> OAuth 2.0 authorization flows use RFC 8252 PKCE over HTTPS with a temporary local loopback listener (<code>127.0.0.1</code>) on your Mac. Cloud API traffic is transmitted directly to official provider endpoints over TLS/HTTPS.</li>
+          <li><strong>App Sandbox Isolation:</strong> Both the Moor host app and its File Provider extension execute inside Apple's macOS App Sandbox.</li>
+        </ul>
+
+        <h2>4. Data Collection, Analytics, Sharing, and AI Training</h2>
+        <ul>
+          <li><strong>Zero Telemetry &amp; Zero Tracking:</strong> Moor includes no third-party analytics SDKs, crash-reporting trackers, advertising identifiers, or behavioral profiling.</li>
+          <li><strong>No Data Sharing or Sale:</strong> Because we never receive or store your personal data or files on any server controlled by us, we never sell, rent, share, or disclose user data to third parties.</li>
+          <li><strong>No AI / ML Training:</strong> User files, metadata, and credentials accessed through Moor are never used to train, fine-tune, or improve artificial intelligence or machine learning models.</li>
+        </ul>
+
+        <h2>5. Google API Services User Data Policy (Limited Use Disclosure)</h2>
+        <p>When you connect a Google Drive account, Moor requests the Google Drive API scope (<code>https://www.googleapis.com/auth/drive</code>) solely so you can list, read, upload, rename, move, and delete files in your own Google Drive and Shared Drives directly through macOS Finder.</p>
+        <p><strong>Moor's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
+
+        <h2>6. In-App Purchases</h2>
+        <p>Optional Pro upgrades and subscriptions are processed directly by Apple via the Mac App Store (StoreKit). Moor does not receive or store your credit card, billing address, or payment instrument details.</p>
+
+        <h2>7. Data Retention, Deletion &amp; Revoking Access</h2>
+        <ul>
+          <li><strong>Local Deletion:</strong> Removing a connection in Moor immediately deletes its configuration entry and purges its associated secrets/tokens from your macOS Keychain. Uninstalling Moor removes its sandboxed local containers.</li>
+          <li><strong>Revoking Cloud OAuth Permissions:</strong> You may revoke Moor's OAuth authorization at any time directly from your cloud provider's security dashboard (e.g., Google Account Third-Party Connections, Microsoft Account Privacy Settings, Dropbox Connected Apps, Box Apps, or Baidu Netdisk Authorization Management).</li>
+        </ul>
+
+        <h2>8. Children's Privacy</h2>
+        <p>Moor does not knowingly collect any personal information from anyone, including children under the age of 13 (or the applicable minimum age in your jurisdiction).</p>
+
+        <h2>9. Changes to This Policy &amp; Contact Information</h2>
+        <p>If we update this Privacy Policy, we will post the revised version on this page with an updated effective date. For any privacy questions or verification inquiries, please contact the developer at <a href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a>.</p>
+      </article>
+
+      <!-- Simplified Chinese Version -->
+      <article class="doc-box" data-i18n="zh">
+        <h1>隐私政策</h1>
+        <div class="doc-updated">生效日期及最近更新：2026 年 12 月 29 日</div>
+
+        <p class="doc-intro">
+          Moor 是一款纯本地运行的 macOS 客户端工具。我们不设立任何云端中转服务器，不集成任何数据统计或追踪 SDK，也绝不会收集、查看、上传或向任何第三方传输您的文件、目录名、账号密码或授权令牌。
+        </p>
+
+        <h2>1. 适用范围与直连架构说明</h2>
+        <p>Moor（以下简称“本应用”）通过苹果官方的 macOS File Provider 框架，帮助您将自己配置的网络存储（包括 SMB、NFS、SFTP、FTP/FTPS、WebDAV、S3 兼容对象存储，以及 Google Drive、OneDrive/SharePoint、Dropbox、Box、pCloud、Yandex Disk、Koofr、百度网盘、阿里云盘等）直接挂载至 macOS 访达（Finder）中进行本地化访问。</p>
+        <p>所有网络通信均<strong>在您的 Mac 设备与您所配置的目标存储服务商之间直接建立点对点连接</strong>。本应用无开发者后端服务器，无用户账号注册体系，亦无任何云端数据库。</p>
+
+        <h2>2. 本应用在本地访问的数据范围</h2>
+        <p>仅当您主动添加并挂载某项存储连接后，本应用才会在本地按您的操作指令访问完成文件系统读写所必需的数据：</p>
+        <ul>
+          <li><strong>远端文件元数据与文件内容：</strong>当您在访达中浏览目录、读取文件、流式播放媒体、新建上传、修改、重命名、移动或删除文件时所需的目录列表、文件大小、修改时间及对应的数据流。</li>
+          <li><strong>连接认证凭据：</strong>您主动填写或授权的服务器地址、用户名、密码、SSH 私钥、对象存储密钥或云盘 OAuth 2.0 访问/刷新令牌。</li>
+          <li><strong>存储空间配额信息：</strong>用于在本应用菜单栏本地展示网盘或 NAS 的总容量与已用容量。</li>
+        </ul>
+
+        <h2>3. 凭据与数据的本地存储与安全保护</h2>
+        <ul>
+          <li><strong>macOS 钥匙串硬件级加密：</strong>所有敏感凭据（包括密码、SSH 私钥及口令、SAS 令牌、Service Account 密钥以及 OAuth 2.0 Refresh Token）<strong>100% 仅保存在您本机的 macOS 系统钥匙串（Keychain）中</strong>，受苹果系统级加密与应用组（App Group）访问控制保护，不会以明文写入普通配置文件或日志。</li>
+          <li><strong>本地非敏感配置：</strong>连接名称、主机地址与挂载选项等非敏感配置仅保存在您 Mac 本机沙盒共享容器内。</li>
+          <li><strong>传输加密与本机 OAuth 回调：</strong>云盘 OAuth 2.0 登录采用符合 RFC 8252 标准的 PKCE 安全流程，仅在授权期间于您的 Mac 本机回环地址（<code>127.0.0.1</code>）临时接收浏览器授权回调，所有云端 API 通信均通过官方 HTTPS/TLS 加密直连。</li>
+          <li><strong>App Sandbox 沙盒隔离：</strong>Moor 宿主应用与 File Provider 扩展均严格运行于苹果 macOS App Sandbox 沙盒环境中。</li>
+        </ul>
+
+        <h2>4. 零数据收集、零共享与零 AI 训练承诺</h2>
+        <ul>
+          <li><strong>零遥测与零追踪：</strong>本应用未接入任何第三方统计分析、广告追踪或行为画像 SDK。</li>
+          <li><strong>绝不出售或共享数据：</strong>由于开发者从不接收或持有您的任何个人数据与文件内容，我们绝不会向任何第三方出售、出租、共享或披露用户数据。</li>
+          <li><strong>绝不用于 AI / 机器学习训练：</strong>您通过本应用访问的任何文件、元数据及凭据均绝不会被用于训练或微调任何人工智能与机器学习模型。</li>
+        </ul>
+
+        <h2>5. Google API 服务用户数据政策声明（Limited Use）</h2>
+        <p>当您选择连接 Google Drive 时，本应用请求 Google Drive API 权限（<code>https://www.googleapis.com/auth/drive</code>）的唯一用途是让您本人能够在 macOS 访达中直接列出、读取、上传、重命名、移动或删除您本人 Google Drive 及共享云端硬盘中的文件。</p>
+        <p><strong>Moor 对从 Google API 接收到的信息的使用以及向任何其他应用的传输，均严格遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API 服务用户数据政策（Google API Services User Data Policy）</a>，包括其中的“有限使用（Limited Use）”要求。</strong></p>
+
+        <h2>6. 应用内购买（IAP）支付隐私</h2>
+        <p>本应用的可选 Pro 升级与订阅交易均由 Apple 通过 Mac App Store（StoreKit）直接完成结算，本应用不会接触、收集或存储您的银行卡号、账单地址或支付账户信息。</p>
+
+        <h2>7. 数据删除与撤销授权</h2>
+        <ul>
+          <li><strong>本地彻底清除：</strong>当您在 Moor 中删除某条存储连接时，本应用会立即移除其本地配置，并同步从您本机的 macOS 钥匙串中彻底销毁对应的密码或令牌。</li>
+          <li><strong>随时撤销第三方云盘授权：</strong>您可随时前往各云盘官方账号安全中心（如 Google 账号第三方关联应用、Microsoft 账户隐私设置、Dropbox 已连接应用、Box 或百度网盘授权管理）一键撤销对 Moor 的 OAuth 访问授权。</li>
+        </ul>
+
+        <h2>8. 未成年人保护</h2>
+        <p>本应用不会收集包括未成年人在内的任何用户的个人信息。</p>
+
+        <h2>9. 政策更新与联系方式</h2>
+        <p>如本隐私政策发生更新，我们将在本页面发布最新版本并更新生效日期。如您对隐私保护有任何疑问，请通过邮箱联系开发者：<a href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a>。</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Moor</strong> &copy; 2026 &middot; <a href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="index.html"><span data-i18n="en">Home</span><span data-i18n="zh">首页</span></a>
+        <a href="privacy.html"><span data-i18n="en">Privacy Policy</span><span data-i18n="zh">隐私政策</span></a>
+        <a href="terms.html"><span data-i18n="en">Terms of Service</span><span data-i18n="zh">服务条款</span></a>
+        <a href="support.html"><span data-i18n="en">Support</span><span data-i18n="zh">技术支持</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
