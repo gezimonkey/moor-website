@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 — Moor（零服务器中转与本机 macOS 钥匙串加密）</title>
+  <meta name="description" content="Moor macOS 应用隐私政策：纯本机点对点直连架构，零遥测追踪、零云端中转服务器，所有密码、SSH 私钥与 OAuth 令牌 100% 加密保存在本机 macOS 钥匙串中。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://moormount.top/zh/privacy.html" />
+  <link rel="alternate" hreflang="en" href="https://moormount.top/privacy.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/privacy.html" />
+  <link rel="alternate" hreflang="x-default" href="https://moormount.top/privacy.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moor" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://moormount.top/zh/privacy.html" />
+  <meta property="og:title" content="隐私政策 — Moor for macOS" />
+  <meta property="og:description" content="纯本机直连、零数据收集、零服务器中转，凭据 100% 存入 macOS 系统钥匙串。" />
+  <meta property="og:image" content="https://moormount.top/assets/og-cover-zh.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://moormount.top/assets/og-cover-zh.png" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/app-icon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script src="../assets/lang.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/zh/">
+        <img src="../assets/app-icon.png" alt="Moor 应用图标" width="36" height="36" />
+        <span>Moor</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/zh/">首页</a>
+        <a href="support.html">技术支持</a>
+        <a href="privacy.html" class="active">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <a class="lang-btn" href="/privacy.html" hreflang="en">EN</a>
+          <a class="lang-btn active" href="/zh/privacy.html" aria-current="page">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container">
+      <article class="doc-box">
+        <h1>隐私政策</h1>
+        <div class="doc-updated">生效日期及最近更新：2026 年 12 月 29 日</div>
+
+        <p class="doc-intro">
+          Moor 是一款纯本地运行的 macOS 客户端工具。我们不设立任何云端中转服务器，不集成任何数据统计或追踪 SDK，也绝不会收集、查看、上传或向任何第三方传输您的文件、目录名、账号密码或授权令牌。
+        </p>
+
+        <h2>1. 适用范围与直连架构说明</h2>
+        <p>Moor（以下简称“本应用”）通过苹果官方的 macOS File Provider 框架，帮助您将自己配置的网络存储（包括 SMB、NFS、SFTP、FTP/FTPS、WebDAV、S3 兼容对象存储，以及 Google Drive、OneDrive/SharePoint、Dropbox、Box、pCloud、Yandex Disk、Koofr、百度网盘、阿里云盘等）直接挂载至 macOS 访达（Finder）中进行本地化访问。</p>
+        <p>所有网络通信均<strong>在您的 Mac 设备与您所配置的目标存储服务商之间直接建立点对点连接</strong>。本应用无开发者后端服务器，无用户账号注册体系，亦无任何云端数据库。</p>
+
+        <h2>2. 本应用在本地访问的数据范围</h2>
+        <p>仅当您主动添加并挂载某项存储连接后，本应用才会在本地按您的操作指令访问完成文件系统读写所必需的数据：</p>
+        <ul>
+          <li><strong>远端文件元数据与文件内容：</strong>当您在访达中浏览目录、读取文件、流式播放媒体、新建上传、修改、重命名、移动或删除文件时所需的目录列表、文件大小、修改时间及对应的数据流。</li>
+          <li><strong>连接认证凭据：</strong>您主动填写或授权的服务器地址、用户名、密码、SSH 私钥、对象存储密钥或云盘 OAuth 2.0 访问/刷新令牌。</li>
+          <li><strong>存储空间配额信息：</strong>用于在本应用菜单栏本地展示网盘或 NAS 的总容量与已用容量。</li>
+        </ul>
+
+        <h2>3. 凭据与数据的本地存储与安全保护</h2>
+        <ul>
+          <li><strong>macOS 钥匙串硬件级加密：</strong>所有敏感凭据（包括密码、SSH 私钥及口令、SAS 令牌、Service Account 密钥以及 OAuth 2.0 Refresh Token）<strong>100% 仅保存在您本机的 macOS 系统钥匙串（Keychain）中</strong>，受苹果系统级加密与应用组（App Group）访问控制保护，不会以明文写入普通配置文件或日志。</li>
+          <li><strong>本地非敏感配置：</strong>连接名称、主机地址与挂载选项等非敏感配置仅保存在您 Mac 本机沙盒共享容器内。</li>
+          <li><strong>传输加密与本机 OAuth 回调：</strong>云盘 OAuth 2.0 登录采用符合 RFC 8252 标准的 PKCE 安全流程，仅在授权期间于您的 Mac 本机回环地址（<code>127.0.0.1</code>）临时接收浏览器授权回调，所有云端 API 通信均通过官方 HTTPS/TLS 加密直连。</li>
+          <li><strong>App Sandbox 沙盒隔离：</strong>Moor 宿主应用与 File Provider 扩展均严格运行于苹果 macOS App Sandbox 沙盒环境中。</li>
+        </ul>
+
+        <h2>4. 零数据收集、零共享与零 AI 训练承诺</h2>
+        <ul>
+          <li><strong>零遥测与零追踪：</strong>本应用未接入任何第三方统计分析、广告追踪或行为画像 SDK。</li>
+          <li><strong>绝不出售或共享数据：</strong>由于开发者从不接收或持有您的任何个人数据与文件内容，我们绝不会向任何第三方出售、出租、共享或披露用户数据。</li>
+          <li><strong>绝不用于 AI / 机器学习训练：</strong>您通过本应用访问的任何文件、元数据及凭据均绝不会被用于训练或微调任何人工智能与机器学习模型。</li>
+        </ul>
+
+        <h2>5. Google API 服务用户数据政策声明（Limited Use）</h2>
+        <p>当您选择连接 Google Drive 时，本应用请求 Google Drive API 权限（<code>https://www.googleapis.com/auth/drive</code>）的唯一用途是让您本人能够在 macOS 访达中直接列出、读取、上传、重命名、移动或删除您本人 Google Drive 及共享云端硬盘中的文件。</p>
+        <p><strong>Moor 对从 Google API 接收到的信息的使用以及向任何其他应用的传输，均严格遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API 服务用户数据政策（Google API Services User Data Policy）</a>，包括其中的“有限使用（Limited Use）”要求。</strong></p>
+
+        <h2>6. 应用内购买（IAP）支付隐私</h2>
+        <p>本应用的可选 Pro 升级与订阅交易均由 Apple 通过 Mac App Store（StoreKit）直接完成结算，本应用不会接触、收集或存储您的银行卡号、账单地址或支付账户信息。</p>
+
+        <h2>7. 数据删除与撤销授权</h2>
+        <ul>
+          <li><strong>本地彻底清除：</strong>当您在 Moor 中删除某条存储连接时，本应用会立即移除其本地配置，并同步从您本机的 macOS 钥匙串中彻底销毁对应的密码或令牌。</li>
+          <li><strong>随时撤销第三方云盘授权：</strong>您可随时前往各云盘官方账号安全中心（如 Google 账号第三方关联应用、Microsoft 账户隐私设置、Dropbox 已连接应用、Box 或百度网盘授权管理）一键撤销对 Moor 的 OAuth 访问授权。</li>
+        </ul>
+
+        <h2>8. 未成年人保护</h2>
+        <p>本应用不会收集包括未成年人在内的任何用户的个人信息。</p>
+
+        <h2>9. 政策更新与联系方式</h2>
+        <p>如本隐私政策发生更新，我们将在本页面发布最新版本并更新生效日期。如您对隐私保护有任何疑问，请通过邮箱联系开发者：<a href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a>。</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Moor</strong> &copy; 2026 &middot; <a href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="/zh/">首页</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="support.html">技术支持</a>
+        <a href="/privacy.html" hreflang="en">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

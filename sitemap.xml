@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://moormount.top/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moormount.top/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moormount.top/"/>
+  </url>
+  <url>
+    <loc>https://moormount.top/zh/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moormount.top/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moormount.top/"/>
+  </url>
+  <url>
+    <loc>https://moormount.top/support.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moormount.top/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moormount.top/support.html"/>
+  </url>
+  <url>
+    <loc>https://moormount.top/zh/support.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moormount.top/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moormount.top/support.html"/>
+  </url>
+  <url>
+    <loc>https://moormount.top/privacy.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moormount.top/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moormount.top/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://moormount.top/zh/privacy.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moormount.top/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moormount.top/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://moormount.top/terms.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moormount.top/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moormount.top/terms.html"/>
+  </url>
+  <url>
+    <loc>https://moormount.top/zh/terms.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moormount.top/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moormount.top/terms.html"/>
+  </url>
+</urlset>

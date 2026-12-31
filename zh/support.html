@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技术支持与快速上手指南 — Moor for macOS</title>
+  <meta name="description" content="Moor macOS 云盘与 NAS 挂载工具技术支持联系方式、3 步快速上手教程与常见问题解答（FAQ）。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://moormount.top/zh/support.html" />
+  <link rel="alternate" hreflang="en" href="https://moormount.top/support.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://moormount.top/zh/support.html" />
+  <link rel="alternate" hreflang="x-default" href="https://moormount.top/support.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moor" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://moormount.top/zh/support.html" />
+  <meta property="og:title" content="技术支持与常见问题 — Moor for macOS" />
+  <meta property="og:description" content="3 步挂载群晖/威联通/飞牛 NAS、S3/R2 与主流云盘快速上手指南。" />
+  <meta property="og:image" content="https://moormount.top/assets/og-cover-zh.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://moormount.top/assets/og-cover-zh.png" />
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/app-icon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script src="../assets/lang.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "使用 Moor 需要安装 macFUSE 内核驱动或进恢复模式降级安全策略吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "完全不需要。Moor 100% 基于苹果官方原生 File Provider 扩展架构与纯用户态 Rust 协议客户端实现，开箱即用，无需任何内核驱动或 root 权限。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "挂载后的多个网盘和 NAS 在访达（Finder）哪里查看？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "为了保持侧边栏整洁，Moor 采用统一单盘设计：无论挂载多少个连接，访达侧边栏“位置”下只会显示一个干净的 Moor 磁盘图标，点进去即可看到每个已挂载连接对应的独立总文件夹。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "挂载几十 TB 的 NAS 或网盘会占满我 MacBook 的本地硬盘吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。Moor 浏览目录时仅拉取轻量级文件名与大小信息，只有在您实际双击打开文档或播放视频时才会按需流式读取数据；看完后也可随时在访达中右键点击“移除下载项”释放本地缓存空间。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "我的网盘令牌、服务器密码和 SSH 私钥存在哪里？安全吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "全部加密保存在您 Mac 本机的系统钥匙串（macOS Keychain）中，且 Moor 没有任何开发者服务器中转，删除连接时钥匙串中的凭据也会同步彻底清除。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/zh/">
+        <img src="../assets/app-icon.png" alt="Moor 应用图标" width="36" height="36" />
+        <span>Moor</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/zh/">首页</a>
+        <a href="support.html" class="active">技术支持</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <a class="lang-btn" href="/support.html" hreflang="en">EN</a>
+          <a class="lang-btn active" href="/zh/support.html" aria-current="page">中文</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container">
+      <article class="doc-box">
+        <h1>技术支持与常见问题</h1>
+        <div class="doc-updated">系统要求：macOS 13.0 (Ventura) 及更高版本 &middot; 原生支持 Apple Silicon 与 Intel</div>
+
+        <div class="support-action-row">
+          <div class="support-action-text">
+            <p>连接报错、协议兼容性反馈或功能建议，欢迎直接发邮件联系（附上 macOS 版本与连接的网盘/NAS 类型，一般 1&ndash;2 个工作日内回复）。</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a>
+        </div>
+
+        <h2>3 步快速上手</h2>
+        <ol>
+          <li>打开 Moor，在管理窗口或顶部菜单栏图标中点击 <strong>新建连接</strong>。</li>
+          <li>选择您的协议或服务商预设（如群晖/威联通/飞牛 SMB·NFS·WebDAV、S3 对象存储、SFTP，或 Google Drive / OneDrive / Dropbox / 百度网盘），填写凭据或点击<strong>浏览器一键授权</strong>，点击 <strong>测试连接</strong> 确认连通。</li>
+          <li>保存并点击 <strong>挂载</strong>。打开 macOS <strong>访达（Finder）</strong>，在左侧边栏“位置”下方点击 <strong>Moor</strong>，即可像操作本地文件夹一样访问所有远端存储。</li>
+        </ol>
+
+        <h2>常见问题解答（FAQ）</h2>
+        <div class="faq-divider-list">
+          <div class="faq-entry">
+            <h3>使用 Moor 需要安装 macFUSE 内核驱动或进恢复模式降级安全策略吗？</h3>
+            <p>完全不需要。Moor 100% 基于苹果官方原生 File Provider 扩展架构与纯用户态 Rust 协议客户端实现，开箱即用，无需任何内核驱动或 root 权限。</p>
+          </div>
+          <div class="faq-entry">
+            <h3>挂载后的多个网盘和 NAS 在访达（Finder）哪里查看？</h3>
+            <p>为了保持侧边栏整洁，Moor 采用“统一单盘”设计：无论挂载多少个连接，访达侧边栏“位置”下只会显示一个干净的 <strong>Moor</strong> 磁盘图标，点进去即可看到每个已挂载连接对应的独立总文件夹；也可直接在菜单栏点击对应连接的 <strong>在 Finder 中打开</strong> 一键直达。</p>
+          </div>
+          <div class="faq-entry">
+            <h3>挂载几十 TB 的 NAS 或网盘会占满我 MacBook 的本地硬盘吗？</h3>
+            <p>不会。Moor 浏览目录时仅拉取轻量级文件名与大小信息，只有在您实际双击打开文档或播放视频时才会按需流式读取数据；看完后也可随时在访达中右键点击“移除下载项”释放本地缓存空间。</p>
+          </div>
+          <div class="faq-entry">
+            <h3>我的网盘令牌、服务器密码和 SSH 私钥存在哪里？安全吗？</h3>
+            <p>全部加密保存在您 Mac 本机的系统<strong>钥匙串（macOS Keychain）</strong>中，且 Moor 没有任何开发者服务器中转，删除连接时钥匙串中的凭据也会同步彻底清除。</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Moor</strong> &copy; 2026 &middot; <a href="mailto:colatea.liu@gmail.com">colatea.liu@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="/zh/">首页</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+        <a href="support.html">技术支持</a>
+        <a href="/support.html" hreflang="en">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
